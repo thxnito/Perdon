@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#140826" />
+  <title>Para Yael — Sin excusas</title>
+  <style>
+    :root {
+      --bg-1: #0c0516;
+      --bg-2: #190a2e;
+      --orb-1: rgba(139, 92, 246, 0.34);
+      --orb-2: rgba(192, 38, 211, 0.24);
+      --orb-3: rgba(109, 40, 217, 0.30);
+
+      --card-bg: rgba(31, 15, 54, 0.84);
+      --card-soft: rgba(46, 23, 79, 0.66);
+      --card-border: rgba(196, 155, 255, 0.22);
+      --card-shadow: 0 22px 55px rgba(4, 1, 10, 0.62);
+
+      --text-main: #f6efff;
+      --text-body: #dccaf2;
+      --text-muted: #b196d1;
+
+      --accent-1: #8b5cf6;
+      --accent-2: #c026d3;
+      --accent-3: #e879f9;
+      --accent-glow: rgba(168, 85, 247, 0.42);
+      --btn-grad: linear-gradient(135deg, #7c3aed 0%, #a855f7 52%, #d946ef 100%);
+      --btn-text: #ffffff;
+
+      --bad-bg: rgba(168, 50, 121, 0.16);
+      --bad-border: rgba(232, 121, 249, 0.32);
+      --good-bg: rgba(124, 58, 237, 0.20);
+      --good-border: rgba(167, 139, 250, 0.42);
+
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-border: rgba(216, 180, 254, 0.22);
+      --toast-bg: #2e1065;
+      --toast-text: #f5f3ff;
+
+      --env-back: #2d1254;
+      --env-front-a: #461c80;
+      --env-front-b: #381568;
+      --env-flap: #5b26a3;
+      --env-paper: #f7f1ff;
+      --env-ink: #3b176b;
+
+      --sparkle-rgb: 216, 180, 254;
+      --radius-xl: 24px;
+      --radius-md: 16px;
+    }
+
+    [data-theme="lavanda"] {
+      --bg-1: #f5efff;
+      --bg-2: #e7daff;
+      --orb-1: rgba(167, 139, 250, 0.42);
+      --orb-2: rgba(232, 121, 249, 0.28);
+      --orb-3: rgba(139, 92, 246, 0.26);
+
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-soft: rgba(243, 232, 255, 0.78);
+      --card-border: rgba(139, 92, 246, 0.24);
+      --card-shadow: 0 20px 45px rgba(76, 29, 149, 0.14);
+
+      --text-main: #28104a;
+      --text-body: #4a2a75;
+      --text-muted: #6d4ca0;
+
+      --accent-glow: rgba(124, 58, 237, 0.28);
+      --btn-grad: linear-gradient(135deg, #6d28d9 0%, #9333ea 58%, #c026d3 100%);
+      --btn-text: #ffffff;
+
+      --bad-bg: rgba(192, 38, 211, 0.08);
+      --bad-border: rgba(192, 38, 211, 0.24);
+      --good-bg: rgba(124, 58, 237, 0.09);
+      --good-border: rgba(124, 58, 237, 0.28);
+
+      --pill-bg: rgba(109, 40, 217, 0.08);
+      --pill-border: rgba(124, 58, 237, 0.22);
+      --toast-bg: #3b0764;
+      --toast-text: #f5f3ff;
+
+      --env-back: #6d28d9;
+      --env-front-a: #8b5cf6;
+      --env-front-b: #7c3aed;
+      --env-flap: #a855f7;
+      --env-paper: #ffffff;
+      --env-ink: #4c1d95;
+
+      --sparkle-rgb: 124, 58, 237;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      transition: background 0.45s ease, color 0.35s ease;
+    }
+
+    /* Fondo ambiental morado */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: var(--orb-1);
+      top: -80px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      background: var(--orb-2);
+      bottom: -60px;
+      right: -70px;
+      animation-delay: -6s;
+      animation-duration: 19s;
+    }
+
+    .orb-3 {
+      width: 220px;
+      height: 220px;
+      background: var(--orb-3);
+      top: 42%;
+      right: 12%;
+      animation-delay: -3s;
+      animation-duration: 22s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 34px) scale(1.12); }
+    }
+
+    #sparkleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Contenedor principal */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding:
+        calc(16px + env(safe-area-inset-top))
+        16px
+        calc(28px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra superior */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--btn-grad);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--text-main);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.95);
+    }
+
+    .chip-btn.active {
+      border-color: var(--accent-3);
+      background: rgba(168, 85, 247, 0.26);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .chip-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Progreso */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-track {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(196, 155, 255, 0.18);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 99px;
+      background: var(--btn-grad);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .step-dots {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2px;
+    }
+
+    .dot-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.55;
+      transition: opacity 0.3s ease, color 0.3s ease;
+    }
+
+    .dot-label .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .dot-label.active {
+      opacity: 1;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .dot-label.active .dot,
+    .dot-label.done .dot {
+      background: var(--accent-3);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .dot-label.active .dot {
+      transform: scale(1.3);
+    }
+
+    /* Secciones (pasos) */
+    .steps-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .step {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 26px 22px;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .step.active {
+      display: block;
+      animation: stepIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes stepIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-3);
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      line-height: 1.22;
+    }
+
+    h1 {
+      font-size: 1.95rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.48rem;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      font-size: 0.96rem;
+      color: var(--text-body);
+    }
+
+    /* Paso 1: Sobre interactivo */
+    .center-text {
+      text-align: center;
+    }
+
+    .envelope-stage {
+      perspective: 900px;
+      margin: 26px auto 22px;
+      width: 260px;
+      max-width: 100%;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 176px;
+      border-radius: 14px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      background: var(--env-back);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.38), 0 0 28px var(--accent-glow);
+      transition: transform 0.25s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-2px);
+    }
+
+    .env-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 138px;
+      border-radius: 10px;
+      background: var(--env-paper);
+      color: var(--env-ink);
+      z-index: 2;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+    }
+
+    .env-letter strong {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--env-ink);
+    }
+
+    .env-lines {
+      width: 78%;
+      height: 5px;
+      border-radius: 9px;
+      background: rgba(124, 58, 237, 0.22);
+      margin-top: 7px;
+    }
+
+    .env-lines.short {
+      width: 52%;
+    }
+
+    .env-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      transform-origin: top center;
+      transition: transform 0.62s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.01s 0.28s;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+    }
+
+    .env-seal {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--btn-grad);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(217, 70, 239, 0.6), 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: opacity 0.28s ease, transform 0.32s ease;
+      animation: pulseSeal 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    .env-seal svg {
+      width: 22px;
+      height: 22px;
+      color: #fff;
+    }
+
+    .envelope.open .env-flap {
+      transform: rotateX(176deg);
+      z-index: 1;
+    }
+
+    .envelope.open .env-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: none;
+    }
+
+    .envelope.open .env-letter {
+      transform: translateY(-64px);
+    }
+
+    .tap-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Botones */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--btn-text);
+      background: var(--btn-grad);
+      box-shadow: 0 10px 26px var(--accent-glow);
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1px solid var(--pill-border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--pill-bg);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, background 0.25s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-row .btn-secondary {
+      flex: 0.44;
+    }
+
+    .btn-row .btn-primary {
+      flex: 1;
+    }
+
+    /* Paso 2: Comparativa */
+    .compare-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .compare-card {
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      border: 1px solid transparent;
+    }
+
+    .compare-card.bad {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+    }
+
+    .compare-card.good {
+      background: var(--good-bg);
+      border-color: var(--good-border);
+    }
+
+    .compare-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      color: var(--accent-3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compare-card.good .compare-title {
+      color: #c4b5fd;
+    }
+
+    [data-theme="lavanda"] .compare-card.bad .compare-title {
+      color: #a21caf;
+    }
+
+    [data-theme="lavanda"] .compare-card.good .compare-title {
+      color: #5b21b6;
+    }
+
+    .compare-card p {
+      font-size: 0.92rem;
+      color: var(--text-body);
+    }
+
+    .accordion-wrap {
+      margin-top: 14px;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      border: 1px solid var(--card-border);
+      background: var(--card-soft);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .accordion-trigger svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s ease, opacity 0.32s ease;
+      opacity: 0;
+    }
+
+    .accordion-panel.open {
+      max-height: 220px;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      padding: 13px 14px 4px;
+      font-size: 0.9rem;
+      color: var(--text-body);
+      border-left: 2px solid var(--accent-2);
+      margin: 10px 4px 0;
+    }
+
+    /* Paso 3: Carta + Compromisos */
+    .letter-box {
+      background: var(--card-soft);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      margin: 14px 0 18px;
+    }
+
+    .letter-box p {
+      font-size: 0.93rem;
+      color: var(--text-body);
+      margin-bottom: 11px;
+    }
+
+    .letter-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-sign {
+      margin-top: 12px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      color: var(--accent-3);
+      font-size: 1rem;
+      text-align: right;
+    }
+
+    .commit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .commit-header span {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .commit-counter {
+      font-size: 0.78rem;
+      color: var(--accent-3);
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid var(--pill-border);
+    }
+
+    .commit-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(196, 155, 255, 0.16);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .commit-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--btn-grad);
+      transition: width 0.35s ease;
+    }
+
+    .commit-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .commit-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--card-border);
+      background: var(--pill-bg);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      touch-action: manipulation;
+      color: var(--text-body);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.15s ease;
+    }
+
+    .commit-item:active {
+      transform: scale(0.985);
+    }
+
+    .commit-check {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      border-radius: 7px;
+      border: 2px solid rgba(196, 155, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .commit-check svg {
+      width: 14px;
+      height: 14px;
+      color: #fff;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .commit-item.checked {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: rgba(216, 180, 254, 0.55);
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.16);
+    }
+
+    .commit-item.checked .commit-check {
+      background: var(--btn-grad);
+      border-color: transparent;
+    }
+
+    .commit-item.checked .commit-check svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .commit-copy strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .commit-copy span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .commit-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    /* Paso 4: Cierre respetuoso */
+    .choice-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      border-radius: 16px;
+      padding: 14px 15px;
+      border: 1px solid var(--card-border);
+      background: var(--card-soft);
+      color: var(--text-main);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.98);
+    }
+
+    .choice-btn strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .choice-btn span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--accent-3);
+      background: rgba(139, 92, 246, 0.24);
+      box-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .reply-box {
+      display: none;
+      margin-top: 16px;
+      border-radius: var(--radius-md);
+      padding: 15px;
+      background: var(--pill-bg);
+      border: 1px solid var(--good-border);
+      animation: stepIn 0.35s ease both;
+    }
+
+    .reply-box.visible {
+      display: block;
+    }
+
+    .reply-ack {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-bottom: 10px;
+    }
+
+    .reply-preview {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--text-main);
+      background: var(--card-soft);
+      border-radius: 12px;
+      padding: 11px 12px;
+      border-left: 3px solid var(--accent-2);
+      margin-bottom: 12px;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      border: 1px solid rgba(216, 180, 254, 0.32);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      transition: opacity 0.25s ease, transform 0.28s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .env-seal, .step.active {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-tag">
+        <span class="brand-dot"></span>
+        <span>De Nathanael</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="chip-btn" id="btnAudio" type="button" aria-label="Activar música ambiental">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span id="audioLabel">Ambiente</span>
+        </button>
+        <button class="chip-btn" id="btnTheme" type="button" aria-label="Cambiar tono de morado">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Lavanda</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="progress-wrap" aria-label="Progreso de la carta">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="step-dots" id="stepDots">
+        <span class="dot-label active"><span class="dot"></span>Sobre</span>
+        <span class="dot-label"><span class="dot"></span>La verdad</span>
+        <span class="dot-label"><span class="dot"></span>Carta</span>
+        <span class="dot-label"><span class="dot"></span>Cierre</span>
+      </div>
+    </div>
+
+    <div class="steps-container">
+      <!-- PASO 1: PORTADA CON SOBRE -->
+      <section class="step active center-text" id="step-0">
+        <span class="eyebrow">Mensaje sincero</span>
+        <h1>Para Yael</h1>
+        <p class="lead">Esta vez sin excusas, sin darle la vuelta y sin intentar ocultar nada.</p>
+
+        <div class="envelope-stage">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre de disculpa">
+            <div class="env-letter">
+              <strong>Para Yael</strong>
+              <div class="env-lines"></div>
+              <div class="env-lines"></div>
+              <div class="env-lines short"></div>
+            </div>
+
+            <div class="env-front">
+              <svg viewBox="0 0 260 176" width="100%" height="100%" preserveAspectRatio="none">
+                <polygon points="0,0 130,96 0,176" fill="var(--env-front-a)"></polygon>
+                <polygon points="260,0 130,96 260,176" fill="var(--env-front-a)"></polygon>
+                <polygon points="0,176 130,86 260,176" fill="var(--env-front-b)"></polygon>
+              </svg>
+            </div>
+
+            <div class="env-flap">
+              <svg viewBox="0 0 260 176" width="100%" height="100%" preserveAspectRatio="none">
+                <polygon points="0,0 260,0 130,104" fill="var(--env-flap)"></polygon>
+              </svg>
+            </div>
+
+            <div class="env-seal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <p class="tap-hint">Toca el sobre o el botón cuando quieras leerla</p>
+        <button class="btn-primary" id="btnOpen" type="button">
+          Abrir carta
+        </button>
+      </section>
+
+      <!-- PASO 2: LO QUE PASÓ SIN EXCUSAS -->
+      <section class="step" id="step-1">
+        <span class="eyebrow">Paso 2 de 4</span>
+        <h2>Reconocer lo que hice</h2>
+        <p class="lead">No sirve de nada pedir perdón si primero no digo las cosas exactamente como fueron.</p>
+
+        <div class="compare-grid">
+          <div class="compare-card bad">
+            <div class="compare-title">Lo que hice mal</div>
+            <p>Borré mensajes, inventé que se habían duplicado y encima te puse «te lo juro» aunque tú ya los habías alcanzado a leer.</p>
+          </div>
+          <div class="compare-card good">
+            <div class="compare-title">La verdad sin rodeos</div>
+            <p>Me dio miedo que te molestaras más y quise zafarme rápido. En vez de arreglarlo, te mentí y te negué lo que era obvio.</p>
+          </div>
+        </div>
+
+        <div class="accordion-wrap">
+          <button class="accordion-trigger" id="btnWhy" type="button" aria-expanded="false">
+            <span>Sobre lo que me dijiste del mal día</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-panel" id="whyPanel">
+            <div class="accordion-inner">
+              Sí me había sentido mal hoy, pero tienes razón: eso no es excusa para mentirte ni para negarte las cosas. Dijiste que odias las mentiras y fallé justo ahí.
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-secondary" type="button" data-go="0">Atrás</button>
+          <button class="btn-primary" type="button" data-go="2">Leer carta</button>
+        </div>
+      </section>
+
+      <!-- PASO 3: CARTA Y COMPROMISOS -->
+      <section class="step" id="step-2">
+        <span class="eyebrow">Paso 3 de 4</span>
+        <h2>Lo siento, Yael</h2>
+
+        <div class="letter-box">
+          <p>Siento mucho cómo actué. Cuando me preguntaste si había borrado los mensajes, debí haberte dicho la verdad desde el primer segundo en vez de inventar un cuento y jurarlo.</p>
+          <p>Sé lo feo que se siente darse cuenta de que alguien te niega algo que tú ya viste. Me duele haber sido yo quien te hiciera dudar y perder confianza en lo que digo.</p>
+          <p>No te mando esto para borrar el error ni para pedirte que me creas al instante. Solo quiero darte una disculpa honesta, como te la merecías desde antes.</p>
+          <div class="letter-sign">— Nathanael</div>
+        </div>
+
+        <div class="commit-header">
+          <span>Lo que me toca cambiar</span>
+          <span class="commit-counter" id="commitCounter">0 / 4</span>
+        </div>
+        <div class="commit-track">
+          <div class="commit-fill" id="commitFill"></div>
+        </div>
+
+        <div class="commit-list">
+          <button class="commit-item" type="button" aria-pressed="false">
+            <span class="commit-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="commit-copy">
+              <strong>Decir la verdad primero</strong>
+              <span>Aunque me dé pena o tema que te moleste, lo digo derecho desde el inicio.</span>
+            </span>
+          </button>
+
+          <button class="commit-item" type="button" aria-pressed="false">
+            <span class="commit-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="commit-copy">
+              <strong>No negar ni borrar cosas</strong>
+              <span>Si me equivoco al escribir algo, doy la cara y lo aclaro contigo sin inventar pretextos.</span>
+            </span>
+          </button>
+
+          <button class="commit-item" type="button" aria-pressed="false">
+            <span class="commit-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="commit-copy">
+              <strong>Respetar el «te lo juro»</strong>
+              <span>No volver a usar esa frase para tapar una mentira. Tu confianza vale demasiado.</span>
+            </span>
+          </button>
+
+          <button class="commit-item" type="button" aria-pressed="false">
+            <span class="commit-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="commit-copy">
+              <strong>Respetar tu tiempo</strong>
+              <span>No presionarte para que me perdones hoy ni insistir cuando necesites calma.</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="commit-hint" id="commitHint">Puedes tocar cada punto para marcarlo</p>
+
+        <div class="btn-row">
+          <button class="btn-secondary" type="button" data-go="1">Atrás</button>
+          <button class="btn-primary" type="button" data-go="3">Continuar</button>
+        </div>
+      </section>
+
+      <!-- PASO 4: CIERRE RESPETUOSO -->
+      <section class="step" id="step-3">
+        <span class="eyebrow">Paso 4 de 4</span>
+        <h2>Sin presión, a tu ritmo</h2>
+        <p class="lead">Tómate el tiempo que necesites. Si quieres responderme algo desde aquí, elige la opción que de verdad sientas:</p>
+
+        <div class="choice-list">
+          <button class="choice-btn" type="button" data-key="talk">
+            <strong>Podemos hablarlo con calma</strong>
+            <span>Cuando ambos estemos tranquilos y con la verdad por delante.</span>
+          </button>
+
+          <button class="choice-btn" type="button" data-key="time">
+            <strong>Necesito un poco de tiempo</strong>
+            <span>Gracias por admitirlo, pero prefiero pensarlo primero.</span>
+          </button>
+
+          <button class="choice-btn" type="button" data-key="pause">
+            <strong>Por ahora prefiero no hablar</strong>
+            <span>Aún estoy molesta y prefiero dejar el tema aquí hoy.</span>
+          </button>
+        </div>
+
+        <div class="reply-box" id="replyBox">
+          <p class="reply-ack" id="replyAck"></p>
+          <div class="reply-preview" id="replyText"></div>
+          <button class="btn-primary" id="btnCopy" type="button">Copiar mensaje para el chat</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-secondary" type="button" data-go="2">Atrás</button>
+          <button class="btn-secondary" id="btnRestart" type="button" style="flex:1;">Volver al inicio</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="footer-note">Hecho con sinceridad, sin excusas · Nathanael</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const steps = Array.from(document.querySelectorAll('.step'));
+      const dotLabels = Array.from(document.querySelectorAll('#stepDots .dot-label'));
+      const progressFill = document.getElementById('progressFill');
+      const envelope = document.getElementById('envelope');
+      const btnOpen = document.getElementById('btnOpen');
+      const btnTheme = document.getElementById('btnTheme');
+      const themeLabel = document.getElementById('themeLabel');
+      const btnAudio = document.getElementById('btnAudio');
+      const audioLabel = document.getElementById('audioLabel');
+      const btnWhy = document.getElementById('btnWhy');
+      const whyPanel = document.getElementById('whyPanel');
+      const commitItems = Array.from(document.querySelectorAll('.commit-item'));
+      const commitCounter = document.getElementById('commitCounter');
+      const commitFill = document.getElementById('commitFill');
+      const commitHint = document.getElementById('commitHint');
+      const choiceBtns = Array.from(document.querySelectorAll('.choice-btn'));
+      const replyBox = document.getElementById('replyBox');
+      const replyAck = document.getElementById('replyAck');
+      const replyText = document.getElementById('replyText');
+      const btnCopy = document.getElementById('btnCopy');
+      const btnRestart = document.getElementById('btnRestart');
+      const toastEl = document.getElementById('toast');
+
+      let currentStep = 0;
+      let isOpening = false;
+      let selectedMessage = '';
+      let toastTimer = null;
+
+      /* --- Notificaciones discretas --- */
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      /* --- Navegación entre pasos --- */
+      function goToStep(index) {
+        currentStep = Math.max(0, Math.min(steps.length - 1, index));
+        steps.forEach((step, i) => {
+          step.classList.toggle('active', i === currentStep);
+        });
+        dotLabels.forEach((lbl, i) => {
+          lbl.classList.toggle('active', i === currentStep);
+          lbl.classList.toggle('done', i < currentStep);
+        });
+        const pct = ((currentStep + 1) / steps.length) * 100;
+        progressFill.style.width = pct + '%';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-go]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playChime(392);
+          goToStep(parseInt(btn.dataset.go, 10));
+        });
+      });
+
+      /* --- Tema Oscuro Morado / Lavanda --- */
+      btnTheme.addEventListener('click', () => {
+        const isLavanda = document.documentElement.getAttribute('data-theme') === 'lavanda';
+        if (isLavanda) {
+          document.documentElement.removeAttribute('data-theme');
+          themeLabel.textContent = 'Lavanda';
+          showToast('Modo morado nocturno activado');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'lavanda');
+          themeLabel.textContent = 'Oscuro';
+          showToast('Modo lavanda suave activado');
+        }
+      });
+
+      /* --- Audio ambiental sintetizado (sin archivos externos) --- */
+      let audioCtx = null;
+      let masterGain = null;
+      let chordInterval = null;
+      let chordIdx = 0;
+      let audioOn = false;
+
+      const chords = [
+        [220.0, 261.63, 329.63, 392.0],   // Am7
+        [174.61, 220.0, 261.63, 329.63],  // Fmaj7
+        [146.83, 174.61, 220.0, 329.63],  // Dm9
+        [130.81, 164.81, 196.0, 246.94]   // Cmaj7
+      ];
+
+      function initAudio() {
+        if (audioCtx) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          showToast('Este navegador no admite audio ambiental');
+          return;
+        }
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0001;
+        masterGain.connect(audioCtx.destination);
+      }
+
+      function playChord() {
+        if (!audioOn || !audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        const notes = chords[chordIdx % chords.length];
+        chordIdx++;
+
+        notes.forEach((freq) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(640, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + 1.2);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.8);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start(now);
+          osc.stop(now + 5.0);
+        });
+      }
+
+      function playChime(freq) {
+        if (!audioOn || !audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      }
+
+      btnAudio.addEventListener('click', () => {
+        initAudio();
+        if (!audioCtx) return;
+
+        if (!audioOn) {
+          audioOn = true;
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value || 0.0001, now);
+          masterGain.gain.exponentialRampToValueAtTime(0.32, now + 0.9);
+          playChord();
+          chordInterval = setInterval(playChord, 4300);
+          btnAudio.classList.add('active');
+          audioLabel.textContent = 'Pausar';
+          showToast('Ambiente suave encendido');
+        } else {
+          audioOn = false;
+          clearInterval(chordInterval);
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+          btnAudio.classList.remove('active');
+          audioLabel.textContent = 'Ambiente';
+          showToast('Ambiente pausado');
+        }
+      });
+
+      /* --- Paso 1: Abrir sobre --- */
+      function openEnvelope() {
+        if (isOpening) return;
+        isOpening = true;
+        envelope.classList.add('open');
+        playChime(523.25);
+        burstSparkles(26);
+        setTimeout(() => {
+          goToStep(1);
+          isOpening = false;
+        }, 980);
+      }
+
+      envelope.addEventListener('click', openEnvelope);
+      envelope.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+      btnOpen.addEventListener('click', openEnvelope);
+
+      /* --- Paso 2: Acordeón --- */
+      btnWhy.addEventListener('click', () => {
+        const expanded = btnWhy.getAttribute('aria-expanded') === 'true';
+        btnWhy.setAttribute('aria-expanded', String(!expanded));
+        whyPanel.classList.toggle('open', !expanded);
+        playChime(expanded ? 329.63 : 440);
+      });
+
+      /* --- Paso 3: Compromisos --- */
+      function updateCommitments() {
+        const total = commitItems.length;
+        const done = commitItems.filter((item) => item.classList.contains('checked')).length;
+        commitCounter.textContent = done + ' / ' + total;
+        commitFill.style.width = ((done / total) * 100) + '%';
+        if (done === 0) {
+          commitHint.textContent = 'Puedes tocar cada punto para marcarlo';
+        } else if (done < total) {
+          commitHint.textContent = 'Llevas ' + done + ' de ' + total + ' compromisos revisados';
+        } else {
+          commitHint.textContent = 'Gracias por leerlos. Me toca demostrarlos con hechos.';
+          burstSparkles(18);
+        }
+      }
+
+      commitItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          const checked = item.classList.toggle('checked');
+          item.setAttribute('aria-pressed', String(checked));
+          playChime(checked ? 587.33 : 349.23);
+          updateCommitments();
+        });
+      });
+
+      /* --- Paso 4: Respuesta respetuosa + Copia segura para Acode --- */
+      const responses = {
+        talk: {
+          ack: 'Gracias por dar la oportunidad de hablarlo bien. Esta vez voy con la verdad completa y te escucho sin interrumpir.',
+          text: 'Vi la página. Podemos hablarlo con calma cuando ambos tengamos tiempo, pero sin mentiras.'
+        },
+        time: {
+          ack: 'Lo entiendo y lo respeto. No voy a estar insistiendo; cuando estés lista para hablar, aquí voy a estar.',
+          text: 'Gracias por reconocer tu error. Necesito un poco de tiempo para pensarlo y estar tranquila.'
+        },
+        pause: {
+          ack: 'Está bien, respeto tu espacio. Que pases buena noche y gracias al menos por tomarte el momento de leer esto.',
+          text: 'Gracias por el detalle, pero por ahora sigo molesta y prefiero dejar el tema aquí.'
+        }
+      };
+
+      choiceBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          choiceBtns.forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          const data = responses[btn.dataset.key];
+          if (!data) return;
+          selectedMessage = data.text;
+          replyAck.textContent = data.ack;
+          replyText.textContent = '«' + data.text + '»';
+          replyBox.classList.add('visible');
+          playChime(493.88);
+        });
+      });
+
+      function fallbackCopy(text) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        area.setAttribute('readonly', '');
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      btnCopy.addEventListener('click', () => {
+        if (!selectedMessage) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(selectedMessage)
+            .then(() => showToast('Mensaje copiado. Ya lo puedes pegar en el chat.'))
+            .catch(() => {
+              if (fallbackCopy(selectedMessage)) {
+                showToast('Mensaje copiado. Ya lo puedes pegar en el chat.');
+              } else {
+                showToast('Mantén presionado el texto para copiarlo.');
+              }
+            });
+        } else {
+          if (fallbackCopy(selectedMessage)) {
+            showToast('Mensaje copiado. Ya lo puedes pegar en el chat.');
+          } else {
+            showToast('Mantén presionado el texto para copiarlo.');
+          }
+        }
+      });
+
+      btnRestart.addEventListener('click', () => {
+        envelope.classList.remove('open');
+        goToStep(0);
+      });
+
+      /* --- Partículas moradas sutiles --- */
+      const canvas = document.getElementById('sparkleCanvas');
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticle(isBurst) {
+        return {
+          x: isBurst ? width / 2 + (Math.random() - 0.5) * 90 : Math.random() * width,
+          y: isBurst ? height * 0.44 + (Math.random() - 0.5) * 40 : Math.random() * height,
+          r: isBurst ? Math.random() * 2.8 + 1.5 : Math.random() * 2.1 + 0.7,
+          vx: isBurst ? (Math.random() - 0.5) * 3.2 : (Math.random() - 0.5) * 0.28,
+          vy: isBurst ? -Math.random() * 3.0 - 0.8 : -Math.random() * 0.42 - 0.12,
+          alpha: isBurst ? 0.95 : Math.random() * 0.55 + 0.2,
+          life: isBurst ? 1.0 : null
+        };
+      }
+
+      function burstSparkles(count) {
+        if (prefersReduced) return;
+        for (let i = 0; i < count; i++) {
+          particles.push(createParticle(true));
+        }
+      }
+
+      function animateSparkles() {
+        ctx.clearRect(0, 0, width, height);
+        const rgb = getComputedStyle(document.documentElement).getPropertyValue('--sparkle-rgb').trim() || '216, 180, 254';
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.life !== null) {
+            p.life -= 0.018;
+            p.vy += 0.03;
+            p.alpha = Math.max(0, p.life);
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+          } else if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + rgb + ', ' + p.alpha.toFixed(2) + ')';
+          ctx.fill();
+        }
+
+        if (!prefersReduced) {
+          requestAnimationFrame(animateSparkles);
+        }
+      }
+
+      resizeCanvas();
+      for (let i = 0; i < 34; i++) {
+        particles.push(createParticle(false));
+      }
+      window.addEventListener('resize', resizeCanvas);
+      if (!prefersReduced) {
+        animateSparkles();
+      }
+    })();
+  </script>
+</body>
+</html>
